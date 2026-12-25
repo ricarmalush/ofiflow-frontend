@@ -56,6 +56,63 @@
             }
         </div>
 
+        @if (canReadFiscal()) {
+            <section formGroupName="fiscal" class="flex flex-col gap-6 border-t border-surface pt-6" aria-labelledby="fiscal-title">
+                <div>
+                    <h2 id="fiscal-title" class="font-semibold text-lg">Datos fiscales</h2>
+                    <small class="text-muted-color">Para las facturas. Solo los ves tú y quien tenga permiso para ver datos fiscales de clientes.</small>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="legalName" class="font-medium">Nombre fiscal</label>
+                    <input pInputText id="legalName" formControlName="legalName" [maxlength]="limits.legalNameMaxLength" [invalid]="fiscalShows(form.controls.fiscal.controls.legalName)" />
+                    <small class="text-muted-color">Si se deja vacío, la factura usa el nombre del cliente.</small>
+                    @if (fiscalShows(form.controls.fiscal.controls.legalName)) {
+                        <small class="text-red-500">{{ fiscalText(form.controls.fiscal.controls.legalName) }}</small>
+                    }
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="taxId" class="font-medium">NIF / NIE / CIF</label>
+                    <input pInputText id="taxId" formControlName="taxId" autocomplete="off" spellcheck="false" [maxlength]="limits.taxIdInputMaxLength" [invalid]="fiscalShows(form.controls.fiscal.controls.taxId)" />
+                    @if (fiscalShows(form.controls.fiscal.controls.taxId)) {
+                        <small class="text-red-500">{{ fiscalText(form.controls.fiscal.controls.taxId) }}</small>
+                    }
+                </div>
+
+                <div formGroupName="address" class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label for="fiscalAddressLine" class="font-medium">Domicilio fiscal</label>
+                        <input pInputText id="fiscalAddressLine" formControlName="line" [maxlength]="limits.fiscalAddressLineMaxLength" [invalid]="fiscalShows(fiscalAddress)" />
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label for="fiscalPostalCode" class="font-medium">Código postal</label>
+                            <input pInputText id="fiscalPostalCode" formControlName="postalCode" autocomplete="off" inputmode="numeric" [invalid]="fiscalShows(fiscalAddress.get('postalCode')!)" />
+                            @if (fiscalShows(fiscalAddress.get('postalCode')!)) {
+                                <small class="text-red-500">{{ fiscalText(fiscalAddress.get('postalCode')!) }}</small>
+                            }
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <label for="fiscalCity" class="font-medium">Ciudad</label>
+                            <input pInputText id="fiscalCity" formControlName="city" [maxlength]="limits.fiscalCityMaxLength" [invalid]="fiscalShows(fiscalAddress)" />
+                        </div>
+                    </div>
+
+                    @if (fiscalShows(fiscalAddress)) {
+                        <small class="text-red-500">{{ fiscalText(fiscalAddress) }}</small>
+                    }
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="fiscalProvince" class="font-medium">Provincia</label>
+                    <input pInputText id="fiscalProvince" formControlName="province" [maxlength]="limits.fiscalProvinceMaxLength" [invalid]="fiscalShows(form.controls.fiscal.controls.province)" />
+                </div>
+            </section>
+        }
+
         <div class="flex gap-2">
             <p-button type="submit" label="Guardar" icon="pi pi-check" [loading]="saving()" [disabled]="loading() || form.disabled" />
             <p-button type="button" label="Cancelar" severity="secondary" [text]="true" routerLink="/customers" />

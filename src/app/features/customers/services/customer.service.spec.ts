@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../../../environments/environment';
+import { CustomerInput } from '../../../shared/models/customer.model';
 import { OperationResult } from '../../../shared/models/result.model';
 import { CustomerService } from './customer.service';
 
@@ -9,7 +10,7 @@ describe('CustomerService', () => {
     let service: CustomerService;
     let httpMock: HttpTestingController;
     const url = `${environment.apiUrl}/customers`;
-    const input = { name: 'Fontanería López', email: null, phone: '600 123 123', address: null, notes: null };
+    const input: CustomerInput = { name: 'Fontanería López', email: null, phone: '600 123 123', address: null, notes: null, legalName: null, taxId: null, fiscalAddressLine: null, fiscalPostalCode: null, fiscalCity: null, fiscalProvince: null };
 
     beforeEach(() => {
         TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
