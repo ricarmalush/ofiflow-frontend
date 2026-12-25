@@ -10,6 +10,7 @@
 export type Permission =
     | 'Customers.Read'
     | 'Customers.Write'
+    | 'Customers.ReadFiscal'
     | 'Customers.Delete'
     | 'Jobs.Read'
     | 'Jobs.Write'
